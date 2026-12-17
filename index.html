@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f8f5b">
+  <title>Bài tập hằng ngày</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Bài tập hằng ngày</h1>
+      <p class="today-label" id="todayLabel"></p>
+    </header>
+
+    <section class="card">
+      <h2>Số lần hôm nay</h2>
+      <div class="counter">
+        <button type="button" class="round-btn" id="minusBtn" aria-label="Giảm 1">−</button>
+        <span class="count" id="countValue" aria-live="polite">0</span>
+        <button type="button" class="round-btn" id="plusBtn" aria-label="Tăng 1">+</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-confirm" id="confirmBtn">Xác nhận</button>
+        <button type="button" class="btn btn-cancel" id="cancelBtn">Hủy</button>
+      </div>
+      <p class="status" id="statusText"></p>
+    </section>
+
+    <section class="stats" aria-label="Thống kê">
+      <div class="stat">
+        <span class="stat-value" id="streakCurrent">0</span>
+        <span class="stat-label">Chuỗi hiện tại (ngày)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="streakBest">0</span>
+        <span class="stat-label">Chuỗi dài nhất (ngày)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="totalDays">0</span>
+        <span class="stat-label">Ngày đã tập</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="totalReps">0</span>
+        <span class="stat-label">Tổng số lần</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cal-header">
+        <button type="button" class="nav-btn" id="prevMonth" aria-label="Tháng trước">‹</button>
+        <h2 class="month-title" id="monthTitle"></h2>
+        <button type="button" class="nav-btn" id="nextMonth" aria-label="Tháng sau">›</button>
+      </div>
+      <button type="button" class="link-btn" id="thisMonthBtn">Về tháng hiện tại</button>
+
+      <div class="weekdays" aria-hidden="true">
+        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      </div>
+      <div class="days" id="calendarGrid"></div>
+
+      <div class="legend">
+        <span><i class="dot dot-done"></i>Đã tập</span>
+        <span><i class="dot dot-skip"></i>Đã hủy</span>
+        <span><i class="dot dot-missed"></i>Bỏ lỡ</span>
+      </div>
+      <p class="day-detail" id="dayDetail" aria-live="polite"></p>
+    </section>
+
+    <footer class="app-footer">
+      <p>Dữ liệu được tự động lưu trên trình duyệt này.</p>
+      <button type="button" class="btn btn-danger btn-small" id="resetBtn">Xóa toàn bộ dữ liệu</button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" id="modalCancel">Quay lại</button>
+        <button type="button" class="btn btn-danger" id="modalConfirm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
