@@ -85,28 +85,6 @@ button:focus-visible {
   font-size: 0.95rem;
 }
 
-/* ===== Đếm ngược đến hết ngày ===== */
-.countdown {
-  display: inline-block;
-  margin: 10px 0 0;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.countdown strong {
-  color: var(--text);
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.countdown.urgent strong {
-  color: var(--danger);
-}
-
 /* ===== Thẻ chung ===== */
 .card {
   background: var(--card);
@@ -445,76 +423,4 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-}
-
-/* ===== Giờ tập, nhắc nhở và thông báo ===== */
-.countdown + .countdown {
-  margin-top: 8px;
-}
-
-.field-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.field-row input[type="time"] {
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 1.05rem;
-}
-
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.check-row input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-}
-
-.status.error {
-  color: var(--danger);
-}
-
-.alert-banner {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 452px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-  box-shadow: var(--shadow);
-  z-index: 40;
-}
-
-.alert-close {
-  padding: 0 4px;
-  border: none;
-  background: none;
-  color: inherit;
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
 }

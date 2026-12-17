@@ -8,17 +8,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="alert-banner" id="alertBanner" hidden role="alert">
-    <span id="alertText"></span>
-    <button type="button" class="alert-close" id="alertClose" aria-label="Đóng thông báo">×</button>
-  </div>
-
   <main class="app">
     <header class="app-header">
       <h1>Bài tập hằng ngày</h1>
       <p class="today-label" id="todayLabel"></p>
-      <p class="countdown" id="sessionCountdownWrap" hidden>Bắt đầu tập sau: <strong id="sessionCountdown">--:--:--</strong></p>
-      <p class="countdown" id="dayCountdownWrap">Còn lại hôm nay: <strong id="countdown">--:--:--</strong></p>
     </header>
 
     <section class="card">
@@ -33,24 +26,6 @@
         <button type="button" class="btn btn-cancel" id="cancelBtn">Hủy</button>
       </div>
       <p class="status" id="statusText"></p>
-    </section>
-
-    <section class="card">
-      <h2>Giờ tập và nhắc nhở</h2>
-      <div class="field-row">
-        <label for="startTime">Giờ bắt đầu tập</label>
-        <input type="time" id="startTime">
-      </div>
-      <label class="check-row">
-        <input type="checkbox" id="soundToggle">
-        Âm thanh đếm ngược
-      </label>
-      <div class="actions">
-        <button type="button" class="btn btn-confirm" id="scheduleBtn">Đặt lịch Google</button>
-        <button type="button" class="btn btn-cancel" id="unscheduleBtn">Hủy lịch</button>
-      </div>
-      <p class="status" id="scheduleStatus"></p>
-      <button type="button" class="link-btn" id="testSoundBtn">Thử âm thanh</button>
     </section>
 
     <section class="stats" aria-label="Thống kê">
@@ -110,7 +85,6 @@
     </div>
   </div>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="script.js"></script>
 </body>
 </html>
