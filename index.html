@@ -3,88 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2f8f5b">
-  <title>Bài tập hằng ngày</title>
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="Theo dõi bài tập hằng ngày: đếm số lần, chuỗi ngày, lịch tháng và nhắc giờ tập.">
+  <title>Bài Tập Hằng Ngày</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <header class="app-header">
-      <h1>Bài tập hằng ngày</h1>
-      <p class="today-label" id="todayLabel"></p>
+  <div class="app">
+    <header class="topbar">
+      <h1>Bài Tập Hằng Ngày</h1>
+      <p class="today-date" id="todayDate"></p>
     </header>
 
-    <section class="card">
-      <h2>Số lần hôm nay</h2>
+    <section class="card" aria-labelledby="counterTitle">
+      <h2 id="counterTitle">Hôm nay</h2>
+      <p class="status" id="todayStatus"></p>
+
       <div class="counter">
-        <button type="button" class="round-btn" id="minusBtn" aria-label="Giảm 1">−</button>
-        <span class="count" id="countValue" aria-live="polite">0</span>
-        <button type="button" class="round-btn" id="plusBtn" aria-label="Tăng 1">+</button>
+        <button class="btn round" id="minusBtn" type="button" aria-label="Giảm số lần">−</button>
+        <div class="count-display" id="countDisplay" aria-live="polite">0</div>
+        <button class="btn round" id="plusBtn" type="button" aria-label="Tăng số lần">+</button>
       </div>
+
+      <p class="hint" id="counterHint"></p>
+
       <div class="actions">
-        <button type="button" class="btn btn-confirm" id="confirmBtn">Xác nhận</button>
-        <button type="button" class="btn btn-cancel" id="cancelBtn">Hủy</button>
+        <button class="btn btn-cancel" id="cancelBtn" type="button">Hủy</button>
+        <button class="btn btn-confirm" id="confirmBtn" type="button">Xác nhận</button>
       </div>
-      <p class="status" id="statusText"></p>
     </section>
 
     <section class="stats" aria-label="Thống kê">
-      <div class="stat">
-        <span class="stat-value" id="streakCurrent">0</span>
-        <span class="stat-label">Chuỗi hiện tại (ngày)</span>
+      <div class="card stat">
+        <span class="stat-label">Chuỗi hiện tại</span>
+        <span class="stat-value" id="currentStreak">0</span>
+        <span class="stat-unit">ngày</span>
       </div>
-      <div class="stat">
-        <span class="stat-value" id="streakBest">0</span>
-        <span class="stat-label">Chuỗi dài nhất (ngày)</span>
+      <div class="card stat">
+        <span class="stat-label">Chuỗi dài nhất</span>
+        <span class="stat-value" id="bestStreak">0</span>
+        <span class="stat-unit">ngày</span>
       </div>
-      <div class="stat">
+      <div class="card stat">
+        <span class="stat-label">Tổng ngày tập</span>
         <span class="stat-value" id="totalDays">0</span>
-        <span class="stat-label">Ngày đã tập</span>
+        <span class="stat-unit">ngày</span>
       </div>
-      <div class="stat">
-        <span class="stat-value" id="totalReps">0</span>
-        <span class="stat-label">Tổng số lần</span>
+    </section>
+
+    <section class="card">
+      <h2>Đặt lịch tập &amp; nhắc nhở</h2>
+      <div class="schedule-row">
+        <label for="scheduleTime">Giờ tập mỗi ngày</label>
+        <div class="schedule-controls">
+          <input type="time" id="scheduleTime">
+          <button class="btn btn-ghost" id="clearScheduleBtn" type="button">Bỏ giờ</button>
+        </div>
+      </div>
+
+      <div class="countdown-box">
+        <p class="countdown-label" id="countdownLabel">Chưa đặt giờ tập</p>
+        <p class="countdown" id="countdown">--:--:--</p>
+        <p class="hint" id="countdownHint"></p>
+      </div>
+
+      <div class="notify-row">
+        <button class="btn btn-ghost" id="notifyBtn" type="button">Bật thông báo hệ thống</button>
+        <p class="hint">Trước giờ tập 5 phút, app hiện banner và phát âm báo. Hãy chạm vào trang ít nhất một lần để bật âm báo. Thông báo hệ thống chỉ hiện khi trang web vẫn đang mở trong trình duyệt.</p>
       </div>
     </section>
 
     <section class="card">
       <div class="cal-header">
-        <button type="button" class="nav-btn" id="prevMonth" aria-label="Tháng trước">‹</button>
-        <h2 class="month-title" id="monthTitle"></h2>
-        <button type="button" class="nav-btn" id="nextMonth" aria-label="Tháng sau">›</button>
+        <button class="btn round small" id="prevMonth" type="button" aria-label="Tháng trước">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button class="btn round small" id="nextMonth" type="button" aria-label="Tháng sau">›</button>
       </div>
-      <button type="button" class="link-btn" id="thisMonthBtn">Về tháng hiện tại</button>
-
       <div class="weekdays" aria-hidden="true">
         <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
       </div>
-      <div class="days" id="calendarGrid"></div>
-
+      <div class="calendar" id="calendar"></div>
       <div class="legend">
-        <span><i class="dot dot-done"></i>Đã tập</span>
-        <span><i class="dot dot-skip"></i>Đã hủy</span>
-        <span><i class="dot dot-missed"></i>Bỏ lỡ</span>
+        <span><i class="dot done"></i>Đã tập (số lần)</span>
+        <span><i class="dot skip"></i>Bỏ</span>
+        <span><i class="dot pending"></i>Chưa ghi</span>
       </div>
-      <p class="day-detail" id="dayDetail" aria-live="polite"></p>
+      <p class="hint" id="monthSummary"></p>
     </section>
 
-    <footer class="app-footer">
-      <p>Dữ liệu được tự động lưu trên trình duyệt này.</p>
-      <button type="button" class="btn btn-danger btn-small" id="resetBtn">Xóa toàn bộ dữ liệu</button>
-    </footer>
-  </main>
+    <section class="card danger-zone">
+      <h2>Dữ liệu</h2>
+      <p class="hint">Dữ liệu được lưu tự động trên trình duyệt này, không mất khi tải lại trang. Lưu ý: xóa dữ liệu trình duyệt hoặc dùng thiết bị khác sẽ không thấy dữ liệu này.</p>
+      <button class="btn btn-danger" id="resetBtn" type="button">Xóa toàn bộ dữ liệu</button>
+    </section>
+  </div>
 
-  <div class="modal-backdrop" id="modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
-      <h3 id="modalTitle"></h3>
-      <p id="modalText"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-cancel" id="modalCancel">Quay lại</button>
-        <button type="button" class="btn btn-danger" id="modalConfirm">Xác nhận</button>
+  <div class="banner hidden" id="reminderBanner" role="alert">
+    <span id="reminderText"></span>
+    <button class="btn btn-small" id="reminderClose" type="button">Đã biết</button>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <div class="modal hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-box">
+      <h3 id="resetTitle">Xóa toàn bộ dữ liệu?</h3>
+      <p>Toàn bộ lịch sử tập, chuỗi và giờ tập sẽ bị xóa vĩnh viễn. Không thể hoàn tác.</p>
+      <div class="actions">
+        <button class="btn btn-cancel" id="resetCancel" type="button">Không xóa</button>
+        <button class="btn btn-danger" id="resetConfirm" type="button">Xóa tất cả</button>
       </div>
     </div>
   </div>
-
-  <script src="script.js"></script>
 </body>
 </html>
