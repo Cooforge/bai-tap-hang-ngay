@@ -7,6 +7,7 @@
   const REMIND_MINUTES = 5;        // nhắc trước giờ tập 5 phút
   const SESSION_WINDOW_MIN = 60;   // sau giờ tập 60 phút vẫn hiện "Đến giờ tập"
   const MAX_COUNT = 9999;
+  const GOAL_MAX = 99999;
   const MIN_MS = 60 * 1000;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const TIME_RE = /^\d{2}:\d{2}$/;
@@ -22,6 +23,17 @@
     countDisplay: $('countDisplay'),
     cancelBtn: $('cancelBtn'),
     confirmBtn: $('confirmBtn'),
+    goalCard: $('goalCard'),
+    goalCurrent: $('goalCurrent'),
+    goalTarget: $('goalTarget'),
+    goalBar: $('goalBar'),
+    goalFill: $('goalFill'),
+    goalPercent: $('goalPercent'),
+    goalStage: $('goalStage'),
+    goalHint: $('goalHint'),
+    goalForm: $('goalForm'),
+    goalInput: $('goalInput'),
+    goalClearBtn: $('goalClearBtn'),
     currentStreak: $('currentStreak'),
     bestStreak: $('bestStreak'),
     totalDays: $('totalDays'),
@@ -69,7 +81,7 @@
   let audioCtx = null;
   let toastTimer = null;
 
-  const emptyState = () => ({ records: {}, schedule: null, reminderSent: null });
+  const emptyState = () => ({ records: {}, schedule: null, reminderSent: null, goal: null });
 
   function loadState() {
     let raw = null;
@@ -95,6 +107,10 @@
       if (data.records && typeof data.records === 'object') s.records = data.records;
       if (typeof data.schedule === 'string' && TIME_RE.test(data.schedule)) s.schedule = data.schedule;
       if (typeof data.reminderSent === 'string') s.reminderSent = data.reminderSent;
+      if (data.goal && typeof data.goal === 'object') {
+        const t = Number(data.goal.target);
+        if (Number.isInteger(t) && t >= 1 && t <= GOAL_MAX) s.goal = { target: t };
+      }
     }
     return s;
   }
@@ -192,6 +208,94 @@
     state.records[key] = { count: 0, status: 'skip' };
     saveState();
     render();
+  }
+
+  // ===== Mục tiêu mỗi ngày (gắn với bộ đếm) =====
+  // Mục tiêu là số lần tập cần đạt trong ngày. Số đang đếm hôm nay được so với mục tiêu,
+  // màu đổi theo tiến độ và đổi ngay khi bấm + hoặc −.
+
+  // Giai đoạn 0–4 quyết định màu sắc hiển thị
+  function goalStage(pct) {
+    if (pct >= 100) return { index: 4, label: 'Hoàn thành!' };
+    if (pct >= 75) return { index: 3, label: 'Sắp về đích' };
+    if (pct >= 50) return { index: 2, label: 'Quá nửa chặng' };
+    if (pct >= 25) return { index: 1, label: 'Đang tiến bộ' };
+    return { index: 0, label: 'Mới bắt đầu' };
+  }
+
+  function goalHintText(rec, target, count) {
+    if (rec.status === 'skip') {
+      return 'Hôm nay đã chọn Hủy nên không tính vào mục tiêu.';
+    }
+    if (rec.status === 'done') {
+      return count >= target
+        ? 'Đã chốt ' + count + '/' + target + ' lần, đạt mục tiêu hôm nay!'
+        : 'Đã chốt ' + count + '/' + target + ' lần, chưa đạt mục tiêu hôm nay.';
+    }
+    return count >= target
+      ? 'Đã đạt mục tiêu hôm nay! Bấm Xác nhận để chốt.'
+      : 'Còn ' + (target - count) + ' lần nữa để đạt mục tiêu hôm nay.';
+  }
+
+  function renderGoal() {
+    const g = state.goal;
+    const rec = getRecord(todayKey());
+    const count = rec.count;
+
+    if (!g) {
+      els.goalCard.dataset.stage = 'none';
+      els.goalCurrent.textContent = String(count);
+      els.goalTarget.textContent = '--';
+      els.goalFill.style.width = '0%';
+      els.goalBar.setAttribute('aria-valuenow', '0');
+      els.goalPercent.textContent = '--';
+      els.goalStage.textContent = 'Chưa đặt';
+      els.goalHint.textContent = 'Nhập số lần bạn muốn tập mỗi ngày, ví dụ 100, rồi bấm Lưu mục tiêu.';
+      els.goalClearBtn.disabled = true;
+      return;
+    }
+
+    const pct = Math.min(100, Math.floor((count * 100) / g.target));
+    const stage = goalStage(pct);
+
+    els.goalCard.dataset.stage = String(stage.index);
+    els.goalCurrent.textContent = String(count);
+    els.goalTarget.textContent = String(g.target);
+    els.goalFill.style.width = Math.min(100, (count * 100) / g.target) + '%';
+    els.goalBar.setAttribute('aria-valuenow', String(pct));
+    els.goalPercent.textContent = pct + '%';
+    els.goalStage.textContent = stage.label;
+    els.goalClearBtn.disabled = false;
+    els.goalHint.textContent = goalHintText(rec, g.target, count);
+  }
+
+  // Điền lại form theo mục tiêu đang lưu (khi tải trang, sau khi lưu, bỏ hoặc xóa dữ liệu)
+  function syncGoalForm() {
+    els.goalInput.value = state.goal ? String(state.goal.target) : '';
+  }
+
+  function saveGoal(e) {
+    if (e) e.preventDefault();
+    const raw = els.goalInput.value.trim();
+    const target = Number(raw);
+    if (raw === '' || !Number.isInteger(target) || target < 1 || target > GOAL_MAX) {
+      showToast('Nhập số mục tiêu là số nguyên từ 1 đến ' + GOAL_MAX + '.');
+      els.goalInput.focus();
+      return;
+    }
+    state.goal = { target: target };
+    if (!saveState()) return;
+    render();
+    showToast('Đã lưu mục tiêu: ' + target + ' lần mỗi ngày.');
+  }
+
+  function clearGoal() {
+    if (!state.goal) return;
+    state.goal = null;
+    saveState();
+    syncGoalForm();
+    render();
+    showToast('Đã bỏ mục tiêu.');
   }
 
   // ===== Giờ tập, đếm ngược và nhắc nhở =====
@@ -462,6 +566,8 @@
         ? 'Bấm + để nhập số lần tập. Nếu hôm nay không tập, bấm Hủy.'
         : 'Số đang nhập được lưu tự động. Bấm Xác nhận để chốt hôm nay.';
     }
+
+    renderGoal();
   }
 
   function renderStats() {
@@ -510,6 +616,7 @@
     viewMonth = n.getMonth();
     els.reminderBanner.classList.add('hidden');
     els.scheduleTime.value = '';
+    syncGoalForm();
     closeReset();
     render();
     showToast('Đã xóa toàn bộ dữ liệu.');
@@ -519,7 +626,7 @@
   function tick() {
     const t = todayKey();
     if (t !== lastDay) {
-      // Sang ngày mới: làm mới lịch, bỏ banner cũ
+      // Sang ngày mới: làm mới lịch, bỏ banner cũ, bộ đếm về 0
       lastDay = t;
       const n = new Date();
       viewYear = n.getFullYear();
@@ -537,6 +644,9 @@
     els.plusBtn.addEventListener('click', function () { adjustCount(1); });
     els.confirmBtn.addEventListener('click', confirmToday);
     els.cancelBtn.addEventListener('click', cancelToday);
+
+    els.goalForm.addEventListener('submit', saveGoal);
+    els.goalClearBtn.addEventListener('click', clearGoal);
 
     els.scheduleTime.addEventListener('change', function () {
       setSchedule(els.scheduleTime.value);
@@ -574,6 +684,7 @@
     lastDay = todayKey();
 
     els.scheduleTime.value = state.schedule || '';
+    syncGoalForm();
     bindEvents();
     updateNotifyButton();
     render();

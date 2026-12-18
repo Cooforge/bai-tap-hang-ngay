@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15803d">
-  <meta name="description" content="Theo dõi bài tập hằng ngày: đếm số lần, chuỗi ngày, lịch tháng và nhắc giờ tập.">
+  <meta name="description" content="Theo dõi bài tập hằng ngày: đếm số lần, mục tiêu, chuỗi ngày, lịch tháng và nhắc giờ tập.">
   <title>Bài Tập Hằng Ngày</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
       <p class="today-date" id="todayDate"></p>
     </header>
 
-    <section class="card" aria-labelledby="counterTitle">
+    <section class="card goal-card" id="goalCard" data-stage="none" aria-labelledby="counterTitle">
       <h2 id="counterTitle">Hôm nay</h2>
       <p class="status" id="todayStatus"></p>
 
@@ -34,6 +34,36 @@
       <div class="actions">
         <button class="btn btn-cancel" id="cancelBtn" type="button">Hủy</button>
         <button class="btn btn-confirm" id="confirmBtn" type="button">Xác nhận</button>
+      </div>
+
+      <div class="goal-block">
+        <h3 class="goal-heading">Mục tiêu mỗi ngày</h3>
+
+        <div class="goal-top">
+          <p class="goal-fraction" aria-live="polite"><span class="goal-current" id="goalCurrent">0</span><span class="goal-sep">/</span><span class="goal-target" id="goalTarget">--</span></p>
+          <span class="goal-unit">lần tập</span>
+        </div>
+
+        <div class="progress" id="goalBar" role="progressbar" aria-label="Tiến độ mục tiêu hôm nay" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="goalFill"></div>
+        </div>
+
+        <div class="goal-meta">
+          <span class="goal-percent" id="goalPercent">--</span>
+          <span class="goal-stage" id="goalStage">Chưa đặt</span>
+        </div>
+        <p class="hint" id="goalHint"></p>
+
+        <form class="goal-form" id="goalForm" autocomplete="off">
+          <label class="field">
+            <span>Số lần tập mỗi ngày</span>
+            <input type="number" id="goalInput" inputmode="numeric" min="1" max="99999" step="1" placeholder="Ví dụ: 100">
+          </label>
+          <div class="actions">
+            <button class="btn btn-ghost" id="goalClearBtn" type="button">Bỏ mục tiêu</button>
+            <button class="btn btn-confirm" id="goalSaveBtn" type="submit">Lưu mục tiêu</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -112,7 +142,7 @@
   <div class="modal hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
     <div class="modal-box">
       <h3 id="resetTitle">Xóa toàn bộ dữ liệu?</h3>
-      <p>Toàn bộ lịch sử tập, chuỗi và giờ tập sẽ bị xóa vĩnh viễn. Không thể hoàn tác.</p>
+      <p>Toàn bộ lịch sử tập, chuỗi, mục tiêu và giờ tập sẽ bị xóa vĩnh viễn. Không thể hoàn tác.</p>
       <div class="actions">
         <button class="btn btn-cancel" id="resetCancel" type="button">Không xóa</button>
         <button class="btn btn-danger" id="resetConfirm" type="button">Xóa tất cả</button>
